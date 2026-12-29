@@ -1,0 +1,9 @@
+# Known synthetic fixtures only (no real credentials):
+# - Synthetic-Pw-123 / Synthetic-Alice-123 / Synthetic-Bob-123: local synthetic dev accounts
+# - sk-abcdef0123456789: synthetic placeholder in desensitization test
+backend/tests/test_remediation_r1.py:generic-api-key:374
+backend/tests/test_remediation_r1.py:generic-api-key:375
+backend/tests/test_remediation_r1.py:generic-api-key:381
+tools/browser-step51-wo018-pricing-auth.js:generic-api-key:6
+tools/browser-evidence.sh:generic-api-key:157
+tools/browser-evidence.sh:generic-api-key:246

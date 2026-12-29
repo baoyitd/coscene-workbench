@@ -1,0 +1,76 @@
+name: CI
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: cf_product
+          POSTGRES_PASSWORD: cf_product_local
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U cf_product -d postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      CF_DB_ADMIN_URL: postgresql://cf_product:cf_product_local@127.0.0.1:5432/postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.13.13"
+          enable-cache: true
+      - name: Locked backend install
+        working-directory: backend
+        run: uv sync --frozen
+      - name: Backend tests
+        run: backend/.venv/bin/python -m pytest backend/tests/ -q -p no:cacheprovider
+
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.22.0"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Locked frontend install
+        working-directory: frontend
+        run: npm ci
+      # Reproduces locked install, per-instance bundle build and artifact presence check.
+      # Note: no numeric frontend bundle-size budget is defined in docs/runbook.md,
+      # so "CI green" does not claim a size-budget gate was enforced.
+      - name: Build bundles for configured instances
+        run: bash tools/test-frontend.sh
+
+  secret-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

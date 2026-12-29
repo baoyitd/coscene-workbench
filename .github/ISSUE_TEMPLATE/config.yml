@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 使用问答与场景讨论（Discussions）
+    url: https://github.com/baoyitd/coscene-workbench/discussions
+    about: 安装、领域包接入、使用场景与机制讨论请在此发起；不要用作漏洞报告
+  - name: 安全漏洞私下报告
+    url: https://github.com/baoyitd/coscene-workbench/security/advisories/new
+    about: 涉及绕过确认门、越权访问或凭据泄露的问题，请走私密安全通告，勿公开提交 Issue

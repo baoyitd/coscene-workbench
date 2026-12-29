@@ -1,0 +1,23 @@
+/* CF-WO-025 报价领域旗舰页面：只消费公共主题令牌，不覆盖外壳。 */
+.price-hero { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:18px; }
+.price-hero h2 { font-size:20px; letter-spacing:-.02em; margin:0 0 5px; }
+.price-hero p { margin:0; color:var(--muted); font-size:12px; line-height:1.6; }
+.price-kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin:0 0 16px; }
+.price-kpi { padding:14px 16px; border:1px solid var(--line); border-radius:12px; background:linear-gradient(180deg,var(--card),var(--page-bg)); box-shadow:0 2px 10px rgba(16,24,40,.05); }
+.price-kpi small { display:block; color:var(--muted); font-size:11px; }
+.price-kpi strong { display:block; margin-top:4px; font-size:23px; letter-spacing:-.025em; }
+.price-kpi.warn strong { color:var(--draft-ink); }
+.price-table { border:1px solid var(--line); border-radius:14px; background:var(--card); box-shadow:0 2px 10px rgba(16,24,40,.05); }
+.price-table .domain-table { margin:0; }
+.price-table th { background:var(--page-bg); }
+.price-table tbody tr:hover { background:color-mix(in srgb,var(--surface) 55%,var(--card)); }
+.price-table tr.price-anomaly { box-shadow:inset 3px 0 var(--draft-ink); background:var(--warn-bg); }
+.price-table td,.price-table th { padding:11px 13px; }
+.price-label { display:inline-block; border-radius:999px; padding:3px 9px; background:var(--warn-bg); color:var(--draft-ink); font-size:11px; }
+.price-summary { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin:14px 0; }
+.price-summary > span { font-size:12px; color:var(--muted); }
+.price-task-table td { vertical-align:top; }
+.price-task-table summary { cursor:pointer; color:var(--accent); }
+.price-task-table .e2-table { min-width: 820px; }
+.price-task-table .e2-table th, .price-task-table .e2-table td { white-space: nowrap; }
+.price-task-table details div { white-space: normal; }

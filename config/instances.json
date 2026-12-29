@@ -1,0 +1,42 @@
+{
+  "instances": [
+    {
+      "id": "review-lab",
+      "package": "backend/domains/review_lab",
+      "port": 15201,
+      "external_services": {
+        "doc_exchange": "http://127.0.0.1:15210"
+      },
+      "models": {
+        "default": {
+          "protocol": "openai-chat",
+          "base_url": "http://127.0.0.1:15211",
+          "model": "cf-synthetic-nl",
+          "context_capacity": 8192,
+          "output_reserve": 800,
+          "timeout_ms": 8000,
+          "api_key_env": "CF_MODEL_DEFAULT_KEY"
+        }
+      }
+    },
+    {
+      "id": "pricing-lab",
+      "package": "backend/domains/pricing_lab",
+      "port": 15202,
+      "external_services": {
+        "dealer_sync": "http://127.0.0.1:15212"
+      },
+      "models": {
+        "default": {
+          "protocol": "openai-chat",
+          "base_url": "http://127.0.0.1:15211",
+          "model": "cf-synthetic-nl",
+          "context_capacity": 8192,
+          "output_reserve": 800,
+          "timeout_ms": 8000,
+          "api_key_env": "CF_MODEL_DEFAULT_KEY"
+        }
+      }
+    }
+  ]
+}

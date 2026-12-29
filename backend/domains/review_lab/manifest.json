@@ -1,0 +1,494 @@
+{
+  "id": "review_lab",
+  "name": "资料审阅工作台（合成）",
+  "version": "0.1.0",
+  "contract": "foundation/1.0-draft",
+  "backend": "backend.py:make_domain",
+  "model": "default",
+  "assistant_instructions": "本领域是资料审阅工作台：资料（document）有标题与备注，报告（report）有评分。专业规则：备注为 1–80 个非空字符且不得含禁词；评分为 0–100 的整数，单次调整幅度不超过 40 分。回答时区分正式数据（已保存）与页面上的未保存草稿。",
+  "theme": {
+    "accent": "#186e63",
+    "surface": "#e9f4f0"
+  },
+  "pages": [
+    {
+      "id": "review_lab.list",
+      "label": "资料列表",
+      "route": "/list",
+      "entry": "web/List.jsx",
+      "object_type": "review_lab.document",
+      "default_scene": "review_lab.read_document",
+      "draft_fields": [],
+      "assistant_tools": [
+        "review_lab.read_document",
+        "review_lab.check_compliance"
+      ]
+    },
+    {
+      "id": "review_lab.list_mixed",
+      "label": "资料协同列表",
+      "route": "/list-mixed",
+      "entry": "web/MixedList.jsx",
+      "object_type": "review_lab.document",
+      "object_optional": true,
+      "default_scene": "review_lab.overview_digest",
+      "draft_fields": ["note"],
+      "assistant_tools": ["review_lab.read_document", "review_lab.check_compliance", "review_lab.digest_documents"]
+    },
+    {
+      "id": "review_lab.document",
+      "label": "资料详情",
+      "route": "/documents",
+      "entry": "web/Document.jsx",
+      "object_type": "review_lab.document",
+      "default_scene": "review_lab.suggest_note",
+      "draft_fields": [
+        "note"
+      ],
+      "assistant_tools": [
+        "review_lab.read_document",
+        "review_lab.check_compliance"
+      ]
+    },
+    {
+      "id": "review_lab.analysis",
+      "label": "审阅分析",
+      "route": "/analysis",
+      "entry": "web/Analysis.jsx",
+      "object_type": "review_lab.report",
+      "default_scene": "review_lab.suggest_score",
+      "chat_slot": "side",
+      "draft_fields": [
+        "score"
+      ],
+      "assistant_tools": [
+        "review_lab.read_report",
+        "review_lab.calculate_score",
+        "review_lab.digest_documents"
+      ]
+    },
+    {
+      "id": "review_lab.overview",
+      "label": "资料概览",
+      "route": "/overview",
+      "entry": "web/Overview.jsx",
+      "object_type": null,
+      "default_scene": "review_lab.overview_digest",
+      "draft_fields": [],
+      "assistant_tools": [
+        "review_lab.digest_documents"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "review_lab.read_document",
+      "name": "读取所选资料",
+      "description": "只读：读取当前资料与合规检查结果，不产生确认动作",
+      "pages": [
+        "review_lab.list", "review_lab.list_mixed"
+      ],
+      "requires_object": true,
+      "effect": "read",
+      "implementation": "code",
+      "operation": null,
+      "tools": [
+        "review_lab.check_compliance"
+      ],
+      "public": true
+    },
+    {
+      "id": "review_lab.suggest_note",
+      "name": "形成资料建议",
+      "amend": {"field": "note", "kind": "text", "label": "备注", "max_length": 80},
+      "description": "候选：按未保存备注草稿调用合规检查步骤后生成资料备注建议",
+      "pages": [
+        "review_lab.document", "review_lab.list_mixed"
+      ],
+      "requires_object": true,
+      "effect": "propose",
+      "implementation": "code",
+      "operation": "review_lab.save_note",
+      "tools": [
+        "review_lab.read_document",
+        "review_lab.check_compliance"
+      ],
+      "public": true
+    },
+    {
+      "id": "review_lab.suggest_score",
+      "name": "形成评分建议",
+      "description": "候选：按当前评分与未保存草稿计算建议分数",
+      "pages": [
+        "review_lab.analysis"
+      ],
+      "effect": "propose",
+      "implementation": "code",
+      "operation": "review_lab.save_score",
+      "tools": [
+        "review_lab.read_report",
+        "review_lab.calculate_score"
+      ],
+      "public": true
+    },
+    {
+      "id": "review_lab.review_note_agent",
+      "name": "Agent 形成资料建议",
+      "description": "标准 Agent（本地确定性替身，真实框架）：审阅角色真实调用读取资料与合规检查，形成备注候选；确认后自动复查",
+      "pages": [
+        "review_lab.document"
+      ],
+      "effect": "propose",
+      "implementation": "code",
+      "operation": "review_lab.save_note",
+      "tools": [
+        "review_lab.read_document",
+        "review_lab.check_compliance"
+      ],
+      "public": true
+    },
+    {
+      "id": "review_lab.suggest_score_agents",
+      "name": "Agent 形成评分建议（两角色）",
+      "description": "标准 Agent（本地确定性替身，真实框架）：领域代码顺序调用审阅与计算两个角色形成评分建议；确认后自动汇总",
+      "pages": [
+        "review_lab.analysis"
+      ],
+      "effect": "propose",
+      "implementation": "code",
+      "operation": "review_lab.save_score",
+      "tools": [
+        "review_lab.read_report",
+        "review_lab.calculate_score",
+        "review_lab.digest_documents"
+      ],
+      "public": true
+    },
+    {
+      "id": "review_lab.failing_demo",
+      "name": "失败演示（验证下游不执行）",
+      "description": "候选：先调用合规检查步骤；步骤失败时场景中止，不生成候选",
+      "pages": [
+        "review_lab.document"
+      ],
+      "effect": "propose",
+      "implementation": "code",
+      "operation": "review_lab.save_note",
+      "tools": [
+        "review_lab.check_compliance"
+      ],
+      "public": true,
+      "ui_listed": false,
+      "nl_selectable": false
+    },
+    {
+      "id": "review_lab.nl_explain",
+      "name": "解释当前资料（工作请求）",
+      "description": "只读：由工作请求选择；标准 Agent 经公共模型接口（服务端可信配置的模型资源）真实调用已声明只读步骤，解释当前资料现状与缺失；不产生确认动作",
+      "pages": [
+        "review_lab.document"
+      ],
+      "effect": "read",
+      "implementation": "code",
+      "operation": null,
+      "tools": [
+        "review_lab.read_document",
+        "review_lab.check_compliance"
+      ],
+      "public": true,
+      "nl_params": [
+        "focus"
+      ],
+      "model": "default",
+      "ui_listed": false
+    },
+    {
+      "id": "review_lab.nl_trial_note",
+      "name": "草稿备注试算（工作请求）",
+      "description": "只读/试算：由工作请求选择；对页面尚未保存的备注草稿做合规试算并如实报告结果；草稿不保存，不产生确认动作",
+      "pages": [
+        "review_lab.document"
+      ],
+      "effect": "read",
+      "implementation": "code",
+      "operation": null,
+      "tools": [
+        "review_lab.check_compliance"
+      ],
+      "public": true,
+      "ui_listed": false
+    },
+    {
+      "id": "review_lab.nl_propose_note",
+      "name": "形成备注修改候选（工作请求）",
+      "description": "候选：由工作请求选择；基于未保存备注草稿与合规检查形成资料备注修改候选——只形成公共冻结候选，须人工确认后由领域规则校验并保存",
+      "pages": [
+        "review_lab.document"
+      ],
+      "effect": "propose",
+      "implementation": "code",
+      "operation": "review_lab.save_note",
+      "tools": [
+        "review_lab.read_document",
+        "review_lab.check_compliance"
+      ],
+      "public": true,
+      "nl_params": [
+        "note"
+      ],
+      "ui_listed": false
+    },
+    {
+      "id": "review_lab.overview_digest",
+      "name": "资料概览摘要",
+      "description": "无对象只读：汇总资料与报告数量、合规与评分状态，不产生确认动作",
+      "pages": [
+        "review_lab.overview", "review_lab.list_mixed"
+      ],
+      "requires_object": false,
+      "effect": "read",
+      "implementation": "code",
+      "operation": null,
+      "tools": [
+        "review_lab.digest_documents"
+      ],
+      "public": true
+    },
+    {
+      "id": "review_lab.remote_verify",
+      "name": "外部术语校验（同步）",
+      "description": "只读/计算：当前草稿备注经可信外部服务（合成替身）同步术语校验，结果经领域核验进入原运行，不产生确认动作",
+      "pages": [
+        "review_lab.document"
+      ],
+      "effect": "read",
+      "implementation": "code",
+      "operation": null,
+      "tools": [],
+      "external": [
+        "review_lab.terminology"
+      ],
+      "public": true
+    },
+    {
+      "id": "review_lab.remote_review_task",
+      "name": "外部复核任务（异步）",
+      "description": "异步外部任务：提交草稿备注给可信外部服务（合成替身）复核并返回任务编号，完成后经『刷新状态』经领域结果处理器映射为候选，仍须人工确认才保存",
+      "pages": [
+        "review_lab.document"
+      ],
+      "effect": "propose",
+      "implementation": "code",
+      "operation": "review_lab.save_note",
+      "tools": [
+        "review_lab.check_compliance"
+      ],
+      "external": [
+        "review_lab.review_tasks"
+      ],
+      "public": true
+    },
+    {
+      "id": "review_lab.propose_publish",
+      "name": "发布备注到外部交换（候选）",
+      "description": "候选：将当前草稿备注正式发布到可信外部交换服务（合成替身）——远端正式变更；人确认后才持久化发送意图并发送一次，回执经适配器与领域核验",
+      "pages": [
+        "review_lab.document"
+      ],
+      "effect": "propose",
+      "implementation": "code",
+      "operation": "review_lab.publish_exchange",
+      "tools": [
+        "review_lab.check_compliance"
+      ],
+      "public": true
+    }
+  ],
+  "tools": [
+    {
+      "id": "review_lab.read_document",
+      "name": "读取资料",
+      "effect": "read",
+      "entry": "read_document",
+      "description": "读取一份资料的正式现状（标题与已保存备注），用于先了解当前资料内容。",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "资料编号"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": true
+      }
+    },
+    {
+      "id": "review_lab.check_compliance",
+      "name": "合规检查",
+      "effect": "compute",
+      "entry": "check_compliance",
+      "description": "对一段备注文本做合规试算（只读/计算，不写入正式数据）。",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "note": {
+            "type": "string",
+            "description": "待检查的备注文本"
+          }
+        },
+        "required": [
+          "note"
+        ],
+        "additionalProperties": true
+      }
+    },
+    {
+      "id": "review_lab.read_report",
+      "name": "读取报告",
+      "effect": "read",
+      "entry": "read_report",
+      "description": "读取一份报告的正式现状（当前评分与版本）。",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "报告编号"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": true
+      }
+    },
+    {
+      "id": "review_lab.calculate_score",
+      "name": "计算建议分",
+      "effect": "compute",
+      "entry": "calculate_score",
+      "description": "按领域规则试算建议评分（当前分与草稿分加权，单次调整不超过 40 分；只读/计算，不写入）。",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "current": {
+            "type": "integer",
+            "description": "当前正式评分（0-100）"
+          },
+          "draft": {
+            "type": "integer",
+            "description": "草稿评分（0-100）"
+          }
+        },
+        "required": [
+          "current",
+          "draft"
+        ],
+        "additionalProperties": true
+      }
+    },
+    {
+      "id": "review_lab.digest_documents",
+      "name": "概览汇总",
+      "effect": "read",
+      "entry": "digest_documents",
+      "description": "汇总当前资料与报告数量、合规状态与平均评分（只读）。",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      }
+    }
+  ],
+  "operations": [
+    {
+      "id": "review_lab.save_note",
+      "effect": "local_write",
+      "page_policy": "direct",
+      "model_visible": false
+    },
+    {
+      "id": "review_lab.save_score",
+      "effect": "local_write",
+      "page_policy": "direct",
+      "model_visible": false
+    },
+    {
+      "id": "review_lab.publish_exchange",
+      "effect": "remote_write",
+      "page_policy": "confirm",
+      "model_visible": false,
+      "service": "review_lab.publish_service"
+    }
+  ],
+  "resources": [
+    "review_lab.documents",
+    "review_lab.reports"
+  ],
+  "external_services": [
+    {
+      "id": "review_lab.terminology",
+      "binding": "doc_exchange",
+      "mode": "sync",
+      "effect": "compute",
+      "timeout_ms": 5000,
+      "lookup_by_request": false
+    },
+    {
+      "id": "review_lab.review_tasks",
+      "binding": "doc_exchange",
+      "mode": "async",
+      "effect": "compute",
+      "timeout_ms": 5000,
+      "lookup_by_request": true
+    },
+    {
+      "id": "review_lab.publish_service",
+      "binding": "doc_exchange",
+      "mode": "sync",
+      "effect": "formal_change",
+      "timeout_ms": 5000,
+      "lookup_by_request": false
+    }
+  ],
+  "external_handlers": [
+    "review_lab.map_external_review"
+  ],
+  "agents": [
+    {
+      "id": "review_lab.reviewer",
+      "name": "资料/报告审阅角色",
+      "instructions": "调用已允许的领域步骤完成审阅：读取对象事实并记录真实结果，不编造；不做确认或写入",
+      "tools": [
+        "review_lab.read_document",
+        "review_lab.check_compliance",
+        "review_lab.read_report"
+      ]
+    },
+    {
+      "id": "review_lab.scorer",
+      "name": "评分计算角色",
+      "instructions": "调用已允许的计算步骤按领域规则得出建议分并记录真实结果，不编造；不做确认或写入",
+      "tools": [
+        "review_lab.calculate_score"
+      ]
+    },
+    {
+      "id": "review_lab.explainer",
+      "name": "资料解释角色",
+      "instructions": "先调用 review_lab.read_document（需要资料 id）读取当前资料的正式现状，再基于读取结果调用 review_lab.check_compliance 检查其备注；如实解释资料现状与需要注意的缺失；不编造，不把未保存草稿当作正式事实，不做确认或写入",
+      "tools": [
+        "review_lab.read_document",
+        "review_lab.check_compliance"
+      ],
+      "model": "default"
+    }
+  ],
+  "continuations": [
+    "review_lab.after_note_save",
+    "review_lab.after_score_save"
+  ]
+}

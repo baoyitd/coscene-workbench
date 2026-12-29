@@ -1,0 +1,1891 @@
+{
+ "note": "license_files 为交付包接收者在安装后可核验的相对路径（相对包根 product/）。license 标签依据按序：License-Expression 元数据 → License 元数据字段 → 随包许可证文本（元数据无字段时按文件文本认定并注明）→ Classifier/待核对如实标记，不以“无 License-Expression”直接认定 MIT。",
+ "backend": [
+  {
+   "name": "alembic",
+   "version": "1.16.5",
+   "license": "MIT",
+   "basis": "License-Expression",
+   "direct": true,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/alembic-1.16.5.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "annotated-doc",
+   "version": "0.0.7",
+   "license": "MIT",
+   "basis": "License-Expression",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/annotated_doc-0.0.7.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "annotated-types",
+   "version": "0.8.0",
+   "license": "MIT",
+   "basis": "License-Expression",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/annotated_types-0.8.0.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "anyio",
+   "version": "4.16.0",
+   "license": "MIT",
+   "basis": "License-Expression",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/anyio-4.16.0.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "argon2-cffi",
+   "version": "25.1.0",
+   "license": "MIT",
+   "basis": "License-Expression",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/argon2_cffi-25.1.0.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "argon2-cffi-bindings",
+   "version": "26.2.0",
+   "license": "MIT",
+   "basis": "License-Expression",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/argon2_cffi_bindings-26.2.0.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "bcrypt",
+   "version": "5.1.0",
+   "license": "Apache-2.0",
+   "basis": "License 元数据字段",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/bcrypt-5.1.0.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "certifi",
+   "version": "2026.11.20",
+   "license": "MPL-2.0",
+   "basis": "License 元数据字段",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/certifi-2026.11.20.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "cffi",
+   "version": "2.1.1",
+   "license": "MIT-0",
+   "basis": "License-Expression",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/cffi-2.1.1.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "charset-normalizer",
+   "version": "3.5.3",
+   "license": "MIT",
+   "basis": "License 元数据字段",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/charset_normalizer-3.5.3.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "click",
+   "version": "8.5.1",
+   "license": "BSD-3-Clause",
+   "basis": "License-Expression",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/click-8.5.1.dist-info/licenses/LICENSE.txt"
+   ]
+  },
+  {
+   "name": "cryptography",
+   "version": "51.0.1",
+   "license": "Apache-2.0 OR BSD-3-Clause",
+   "basis": "License-Expression",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/cryptography-51.0.1.dist-info/licenses/LICENSE",
+    "backend/.venv/lib/python3.13/site-packages/cryptography-51.0.1.dist-info/licenses/LICENSE.APACHE",
+    "backend/.venv/lib/python3.13/site-packages/cryptography-51.0.1.dist-info/licenses/LICENSE.BSD"
+   ]
+  },
+  {
+   "name": "distro",
+   "version": "1.9.0",
+   "license": "Apache License, Version 2.0",
+   "basis": "License 元数据字段",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/distro-1.9.0.dist-info/LICENSE"
+   ]
+  },
+  {
+   "name": "dnspython",
+   "version": "2.9.2",
+   "license": "ISC",
+   "basis": "License-Expression",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/dnspython-2.9.2.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "email-validator",
+   "version": "2.3.0",
+   "license": "Unlicense",
+   "basis": "License 元数据字段",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/email_validator-2.3.0.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "fastapi",
+   "version": "0.165.0",
+   "license": "MIT",
+   "basis": "License-Expression",
+   "direct": true,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/fastapi-0.165.0.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "fastapi-users",
+   "version": "15.0.5",
+   "license": "MIT（元数据无许可字段，按随包 LICENSE 文件文本）",
+   "basis": "随包 LICENSE 文件文本",
+   "direct": true,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/fastapi_users-15.0.5.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "fastapi-users-db-sqlalchemy",
+   "version": "7.0.0",
+   "license": "MIT（元数据无许可字段，按随包 LICENSE 文件文本）",
+   "basis": "随包 LICENSE 文件文本",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/fastapi_users_db_sqlalchemy-7.0.0.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "greenlet",
+   "version": "3.5.6",
+   "license": "MIT AND PSF-2.0",
+   "basis": "License-Expression",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/greenlet-3.5.6.dist-info/licenses/LICENSE",
+    "backend/.venv/lib/python3.13/site-packages/greenlet-3.5.6.dist-info/licenses/LICENSE.PSF"
+   ]
+  },
+  {
+   "name": "h11",
+   "version": "0.16.0",
+   "license": "MIT",
+   "basis": "License 元数据字段",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/h11-0.16.0.dist-info/licenses/LICENSE.txt"
+   ]
+  },
+  {
+   "name": "httpcore",
+   "version": "1.0.9",
+   "license": "BSD-3-Clause",
+   "basis": "License-Expression",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/httpcore-1.0.9.dist-info/licenses/LICENSE.md"
+   ]
+  },
+  {
+   "name": "httpcore2",
+   "version": "2.18.1",
+   "license": "BSD-3-Clause",
+   "basis": "License-Expression",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/httpcore2-2.18.1.dist-info/licenses/LICENSE.md"
+   ]
+  },
+  {
+   "name": "httpx",
+   "version": "0.29.0",
+   "license": "BSD-3-Clause",
+   "basis": "License-Expression",
+   "direct": true,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/httpx-0.29.0.dist-info/licenses/LICENSE.md"
+   ]
+  },
+  {
+   "name": "httpx2",
+   "version": "2.18.1",
+   "license": "BSD-3-Clause",
+   "basis": "License-Expression",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/httpx2-2.18.1.dist-info/licenses/LICENSE.md"
+   ]
+  },
+  {
+   "name": "idna",
+   "version": "3.21",
+   "license": "BSD-3-Clause",
+   "basis": "License-Expression",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/idna-3.21.dist-info/licenses/LICENSE.md"
+   ]
+  },
+  {
+   "name": "iniconfig",
+   "version": "2.3.1",
+   "license": "MIT",
+   "basis": "License-Expression",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/iniconfig-2.3.1.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "jiter",
+   "version": "0.19.0",
+   "license": "MIT",
+   "basis": "License-Expression",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/jiter-0.19.0.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "jsonpatch",
+   "version": "1.48",
+   "license": "BSD-3-Clause",
+   "basis": "License-Expression",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/jsonpatch-1.48.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "jsonpointer",
+   "version": "3.12",
+   "license": "BSD-3-Clause",
+   "basis": "License-Expression",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/jsonpointer-3.12.dist-info/licenses/LICENSE.txt"
+   ]
+  },
+  {
+   "name": "langchain",
+   "version": "1.6.0",
+   "license": "MIT",
+   "basis": "License 元数据字段",
+   "direct": true,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/langchain-1.6.0.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "langchain-core",
+   "version": "1.9.4",
+   "license": "MIT",
+   "basis": "License 元数据字段",
+   "direct": true,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/langchain_core-1.9.4.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "langchain-openai",
+   "version": "1.8.10",
+   "license": "MIT",
+   "basis": "License 元数据字段",
+   "direct": true,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/langchain_openai-1.8.10.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "langchain-protocol",
+   "version": "0.0.22",
+   "license": "MIT",
+   "basis": "License 元数据字段",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/langchain_protocol-0.0.22.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "langgraph",
+   "version": "1.3.3",
+   "license": "MIT",
+   "basis": "License-Expression",
+   "direct": true,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/langgraph-1.3.3.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "langgraph-checkpoint",
+   "version": "4.3.2",
+   "license": "MIT",
+   "basis": "License-Expression",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/langgraph_checkpoint-4.3.2.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "langgraph-prebuilt",
+   "version": "1.1.3",
+   "license": "MIT",
+   "basis": "License-Expression",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/langgraph_prebuilt-1.1.3.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "langgraph-sdk",
+   "version": "0.4.17",
+   "license": "MIT",
+   "basis": "License-Expression",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/langgraph_sdk-0.4.17.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "langsmith",
+   "version": "0.16.12",
+   "license": "MIT",
+   "basis": "License-Expression",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/langsmith-0.16.12.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "makefun",
+   "version": "1.16.0",
+   "license": "BSD 3-Clause",
+   "basis": "License 元数据字段",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/makefun-1.16.0.dist-info/LICENSE"
+   ]
+  },
+  {
+   "name": "Mako",
+   "version": "1.4.3",
+   "license": "MIT",
+   "basis": "License-Expression",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/mako-1.4.3.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "MarkupSafe",
+   "version": "3.0.4",
+   "license": "BSD-3-Clause",
+   "basis": "License-Expression",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/markupsafe-3.0.4.dist-info/licenses/LICENSE.txt"
+   ]
+  },
+  {
+   "name": "meteorjson",
+   "version": "3.13.0",
+   "license": "MPL-2.0 AND (Apache-2.0 OR MIT)",
+   "basis": "License-Expression",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/meteorjson-3.13.0.dist-info/licenses/LICENSE-APACHE",
+    "backend/.venv/lib/python3.13/site-packages/meteorjson-3.13.0.dist-info/licenses/LICENSE-MIT",
+    "backend/.venv/lib/python3.13/site-packages/meteorjson-3.13.0.dist-info/licenses/LICENSE-MPL-2.0"
+   ]
+  },
+  {
+   "name": "openai",
+   "version": "3.69.1",
+   "license": "Apache-2.0",
+   "basis": "License-Expression",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/openai-3.69.1.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "opentelemetry-api",
+   "version": "1.45.3",
+   "license": "Apache-2.0",
+   "basis": "License-Expression",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/opentelemetry_api-1.45.3.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "ormsgpack",
+   "version": "1.13.1",
+   "license": "Apache-2.0 OR MIT",
+   "basis": "License-Expression",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/ormsgpack-1.13.1.dist-info/licenses/LICENSE-APACHE",
+    "backend/.venv/lib/python3.13/site-packages/ormsgpack-1.13.1.dist-info/licenses/LICENSE-MIT"
+   ]
+  },
+  {
+   "name": "packaging",
+   "version": "26.4",
+   "license": "Apache-2.0 OR BSD-2-Clause",
+   "basis": "License-Expression",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/packaging-26.4.dist-info/licenses/LICENSE",
+    "backend/.venv/lib/python3.13/site-packages/packaging-26.4.dist-info/licenses/LICENSE.APACHE",
+    "backend/.venv/lib/python3.13/site-packages/packaging-26.4.dist-info/licenses/LICENSE.BSD"
+   ]
+  },
+  {
+   "name": "pluggy",
+   "version": "1.7.0",
+   "license": "MIT",
+   "basis": "License 元数据字段",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/pluggy-1.7.0.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "psycopg",
+   "version": "3.3.9",
+   "license": "LGPL-3.0-only",
+   "basis": "License-Expression",
+   "direct": true,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/psycopg-3.3.9.dist-info/licenses/LICENSE.txt"
+   ]
+  },
+  {
+   "name": "psycopg-binary",
+   "version": "3.3.9",
+   "license": "LGPL-3.0-only",
+   "basis": "License-Expression",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/psycopg_binary-3.3.9.dist-info/licenses/LICENSE.txt"
+   ]
+  },
+  {
+   "name": "psycopg-pool",
+   "version": "3.3.3",
+   "license": "LGPL-3.0-only",
+   "basis": "License-Expression",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/psycopg_pool-3.3.3.dist-info/licenses/LICENSE.txt"
+   ]
+  },
+  {
+   "name": "pwdlib",
+   "version": "0.3.0",
+   "license": "MIT（元数据无许可字段，按随包 LICENSE 文件文本）",
+   "basis": "随包 LICENSE 文件文本",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/pwdlib-0.3.0.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "pycparser",
+   "version": "3.12",
+   "license": "BSD-3-Clause",
+   "basis": "License-Expression",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/pycparser-3.12.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "pydantic",
+   "version": "2.14.4",
+   "license": "MIT",
+   "basis": "License-Expression",
+   "direct": true,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/pydantic-2.14.4.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "pydantic_core",
+   "version": "2.50.5",
+   "license": "MIT",
+   "basis": "License-Expression",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/pydantic_core-2.50.5.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "Pygments",
+   "version": "2.21.0",
+   "license": "BSD-2-Clause",
+   "basis": "License-Expression",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/pygments-2.21.0.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "PyJWT",
+   "version": "2.15.1",
+   "license": "MIT",
+   "basis": "License-Expression",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/pyjwt-2.15.1.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "pytest",
+   "version": "9.2.0",
+   "license": "MIT",
+   "basis": "License-Expression",
+   "direct": true,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/pytest-9.2.0.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "pytest-asyncio",
+   "version": "1.5.0",
+   "license": "Apache-2.0",
+   "basis": "License-Expression",
+   "direct": true,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/pytest_asyncio-1.5.0.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "python-multipart",
+   "version": "0.0.34",
+   "license": "Apache-2.0",
+   "basis": "License-Expression",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/python_multipart-0.0.34.dist-info/licenses/LICENSE.txt"
+   ]
+  },
+  {
+   "name": "PyYAML",
+   "version": "6.0.4",
+   "license": "MIT",
+   "basis": "License 元数据字段",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/pyyaml-6.0.4.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "regex",
+   "version": "2026.12.10",
+   "license": "Apache-2.0 AND CNRI-Python",
+   "basis": "License-Expression",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/regex-2026.12.10.dist-info/licenses/LICENSE.txt"
+   ]
+  },
+  {
+   "name": "requests",
+   "version": "2.34.2",
+   "license": "Apache-2.0",
+   "basis": "License 元数据字段",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/requests-2.34.2.dist-info/licenses/LICENSE",
+    "backend/.venv/lib/python3.13/site-packages/requests-2.34.2.dist-info/licenses/NOTICE"
+   ]
+  },
+  {
+   "name": "requests-toolbelt",
+   "version": "1.0.0",
+   "license": "Apache 2.0",
+   "basis": "License 元数据字段",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/requests_toolbelt-1.0.0.dist-info/LICENSE"
+   ]
+  },
+  {
+   "name": "sniffio",
+   "version": "1.3.1",
+   "license": "MIT OR Apache-2.0",
+   "basis": "License 元数据字段",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/sniffio-1.3.1.dist-info/LICENSE",
+    "backend/.venv/lib/python3.13/site-packages/sniffio-1.3.1.dist-info/LICENSE.APACHE2",
+    "backend/.venv/lib/python3.13/site-packages/sniffio-1.3.1.dist-info/LICENSE.MIT"
+   ]
+  },
+  {
+   "name": "SQLAlchemy",
+   "version": "2.0.58",
+   "license": "MIT",
+   "basis": "License 元数据字段",
+   "direct": true,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/sqlalchemy-2.0.58.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "starlette",
+   "version": "1.10.0",
+   "license": "BSD-3-Clause",
+   "basis": "License-Expression",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/starlette-1.10.0.dist-info/licenses/LICENSE.md"
+   ]
+  },
+  {
+   "name": "tenacity",
+   "version": "9.2.1",
+   "license": "Apache-2.0",
+   "basis": "License-Expression",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/tenacity-9.2.1.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "tiktoken",
+   "version": "0.14.0",
+   "license": "按随包许可证文本（元数据 License 为完整文本）",
+   "basis": "License 元数据字段（完整文本）",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/tiktoken-0.14.0.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "truststore",
+   "version": "0.10.5",
+   "license": "MIT",
+   "basis": "License-Expression",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/truststore-0.10.5.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "typing-inspection",
+   "version": "0.4.5",
+   "license": "MIT",
+   "basis": "License-Expression",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/typing_inspection-0.4.5.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "typing_extensions",
+   "version": "4.16.0",
+   "license": "PSF-2.0",
+   "basis": "License-Expression",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/typing_extensions-4.16.0.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "urllib3",
+   "version": "2.8.0",
+   "license": "MIT",
+   "basis": "License-Expression",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/urllib3-2.8.0.dist-info/licenses/LICENSE.txt"
+   ]
+  },
+  {
+   "name": "uuid_utils",
+   "version": "0.20.0",
+   "license": "BSD-3-Clause",
+   "basis": "License-Expression",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/uuid_utils-0.20.0.dist-info/licenses/LICENSE.md"
+   ]
+  },
+  {
+   "name": "uvicorn",
+   "version": "0.55.0",
+   "license": "BSD-3-Clause",
+   "basis": "License-Expression",
+   "direct": true,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/uvicorn-0.55.0.dist-info/licenses/LICENSE.md"
+   ]
+  },
+  {
+   "name": "websockets",
+   "version": "17.4",
+   "license": "BSD-3-Clause",
+   "basis": "License-Expression",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/websockets-17.4.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "xxhash",
+   "version": "4.1.0",
+   "license": "BSD-2-Clause",
+   "basis": "License 元数据字段",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/xxhash-4.1.0.dist-info/licenses/LICENSE"
+   ]
+  },
+  {
+   "name": "zstandard",
+   "version": "0.26.0",
+   "license": "BSD-3-Clause",
+   "basis": "License-Expression",
+   "direct": false,
+   "license_files": [
+    "backend/.venv/lib/python3.13/site-packages/zstandard-0.26.0.dist-info/licenses/LICENSE"
+   ]
+  }
+ ],
+ "frontend": [
+  {
+   "name": "@assistant-ui/core",
+   "version": "0.3.38",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@assistant-ui/core/LICENSE"
+   ]
+  },
+  {
+   "name": "@assistant-ui/react",
+   "version": "0.15.38",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": true,
+   "license_files": [
+    "frontend/node_modules/@assistant-ui/react/LICENSE"
+   ]
+  },
+  {
+   "name": "@assistant-ui/store",
+   "version": "0.3.25",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@assistant-ui/store/LICENSE"
+   ]
+  },
+  {
+   "name": "@assistant-ui/tap",
+   "version": "0.9.27",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@assistant-ui/tap/LICENSE"
+   ]
+  },
+  {
+   "name": "@babel/runtime",
+   "version": "7.29.17",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@babel/runtime/LICENSE"
+   ]
+  },
+  {
+   "name": "@floating-ui/core",
+   "version": "1.8.0",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@floating-ui/core/LICENSE"
+   ]
+  },
+  {
+   "name": "@floating-ui/dom",
+   "version": "1.8.0",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@floating-ui/dom/LICENSE"
+   ]
+  },
+  {
+   "name": "@floating-ui/react-dom",
+   "version": "2.1.9",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@floating-ui/react-dom/LICENSE"
+   ]
+  },
+  {
+   "name": "@floating-ui/utils",
+   "version": "0.2.12",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@floating-ui/utils/LICENSE"
+   ]
+  },
+  {
+   "name": "@oxc-project/types",
+   "version": "0.160.0",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@oxc-project/types/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/number",
+   "version": "1.1.3",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/number/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/primitive",
+   "version": "1.2.0",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/primitive/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-accessible-icon",
+   "version": "1.2.0",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-accessible-icon/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-accordion",
+   "version": "1.3.1",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-accordion/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-alert-dialog",
+   "version": "1.2.1",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-alert-dialog/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-arrow",
+   "version": "1.1.17",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-arrow/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-aspect-ratio",
+   "version": "1.2.0",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-aspect-ratio/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-avatar",
+   "version": "1.3.1",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-avatar/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-checkbox",
+   "version": "1.4.1",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-checkbox/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-collapsible",
+   "version": "1.2.1",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-collapsible/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-collection",
+   "version": "1.2.0",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-collection/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-compose-refs",
+   "version": "1.1.5",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-compose-refs/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-context",
+   "version": "1.3.0",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-context/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-context-menu",
+   "version": "2.4.1",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-context-menu/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-dialog",
+   "version": "1.3.1",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-dialog/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-direction",
+   "version": "1.2.0",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-direction/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-dismissable-layer",
+   "version": "1.2.1",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-dismissable-layer/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-dropdown-menu",
+   "version": "2.2.1",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-dropdown-menu/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-focus-guards",
+   "version": "1.2.0",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-focus-guards/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-focus-scope",
+   "version": "1.3.1",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-focus-scope/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-form",
+   "version": "0.3.0",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-form/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-hover-card",
+   "version": "1.2.1",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-hover-card/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-id",
+   "version": "1.1.4",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-id/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-label",
+   "version": "2.1.17",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-label/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-menu",
+   "version": "2.2.1",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-menu/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-menubar",
+   "version": "1.2.1",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-menubar/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-navigation-menu",
+   "version": "1.4.1",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-navigation-menu/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-one-time-password-field",
+   "version": "0.2.1",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-one-time-password-field/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-password-toggle-field",
+   "version": "0.2.1",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-password-toggle-field/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-popover",
+   "version": "1.3.1",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-popover/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-popper",
+   "version": "1.4.0",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-popper/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-portal",
+   "version": "1.2.0",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-portal/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-presence",
+   "version": "1.1.11",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-presence/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-primitive",
+   "version": "2.2.0",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-primitive/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-progress",
+   "version": "1.2.1",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-progress/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-radio-group",
+   "version": "1.5.1",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-radio-group/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-roving-focus",
+   "version": "1.2.1",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-roving-focus/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-scroll-area",
+   "version": "1.4.0",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-scroll-area/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-select",
+   "version": "2.4.1",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-select/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-separator",
+   "version": "1.2.0",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-separator/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-slider",
+   "version": "1.6.1",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-slider/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-slot",
+   "version": "1.5.0",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-slot/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-switch",
+   "version": "1.4.1",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-switch/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-tabs",
+   "version": "1.2.1",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-tabs/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-toast",
+   "version": "1.3.1",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-toast/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-toggle",
+   "version": "1.2.1",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-toggle/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-toggle-group",
+   "version": "1.2.1",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-toggle-group/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-toolbar",
+   "version": "1.2.1",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-toolbar/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-tooltip",
+   "version": "1.4.1",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-tooltip/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-use-callback-ref",
+   "version": "1.1.5",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-use-callback-ref/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-use-controllable-state",
+   "version": "1.3.0",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-use-controllable-state/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-use-effect-event",
+   "version": "0.0.5",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-use-effect-event/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-use-escape-keydown",
+   "version": "1.1.6",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-use-escape-keydown/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-use-is-hydrated",
+   "version": "0.1.3",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-use-is-hydrated/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-use-layout-effect",
+   "version": "1.1.4",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-use-layout-effect/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-use-previous",
+   "version": "1.1.4",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-use-previous/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-use-rect",
+   "version": "1.1.4",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-use-rect/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-use-size",
+   "version": "1.1.5",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-use-size/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-visually-hidden",
+   "version": "1.2.13",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/react-visually-hidden/LICENSE"
+   ]
+  },
+  {
+   "name": "@radix-ui/rect",
+   "version": "1.1.3",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@radix-ui/rect/LICENSE"
+   ]
+  },
+  {
+   "name": "@rolldown/binding-darwin-arm64",
+   "version": "1.3.4",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": []
+  },
+  {
+   "name": "@rolldown/pluginutils",
+   "version": "1.1.1",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@rolldown/pluginutils/LICENSE"
+   ]
+  },
+  {
+   "name": "@standard-schema/spec",
+   "version": "1.1.0",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@standard-schema/spec/LICENSE"
+   ]
+  },
+  {
+   "name": "@types/json-schema",
+   "version": "7.0.15",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/@types/json-schema/LICENSE"
+   ]
+  },
+  {
+   "name": "aria-hidden",
+   "version": "1.2.6",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/aria-hidden/LICENSE"
+   ]
+  },
+  {
+   "name": "assistant-cloud",
+   "version": "0.2.13",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/assistant-cloud/LICENSE"
+   ]
+  },
+  {
+   "name": "assistant-stream",
+   "version": "0.3.59",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/assistant-stream/LICENSE"
+   ]
+  },
+  {
+   "name": "detect-libc",
+   "version": "2.1.2",
+   "license": "Apache-2.0",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/detect-libc/LICENSE"
+   ]
+  },
+  {
+   "name": "detect-node-es",
+   "version": "1.1.0",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/detect-node-es/LICENSE"
+   ]
+  },
+  {
+   "name": "fdir",
+   "version": "6.5.0",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/fdir/LICENSE"
+   ]
+  },
+  {
+   "name": "fsevents",
+   "version": "2.3.3",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/fsevents/LICENSE"
+   ]
+  },
+  {
+   "name": "get-nonce",
+   "version": "1.0.1",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/get-nonce/LICENSE"
+   ]
+  },
+  {
+   "name": "lightningcss",
+   "version": "1.33.0",
+   "license": "MPL-2.0",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/lightningcss/LICENSE"
+   ]
+  },
+  {
+   "name": "lightningcss-darwin-arm64",
+   "version": "1.33.0",
+   "license": "MPL-2.0",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/lightningcss-darwin-arm64/LICENSE"
+   ]
+  },
+  {
+   "name": "nanoid",
+   "version": "6.0.2",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/nanoid/LICENSE"
+   ]
+  },
+  {
+   "name": "picocolors",
+   "version": "1.1.1",
+   "license": "ISC",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/picocolors/LICENSE"
+   ]
+  },
+  {
+   "name": "picomatch",
+   "version": "4.0.7",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/picomatch/LICENSE"
+   ]
+  },
+  {
+   "name": "postcss",
+   "version": "8.5.34",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/postcss/LICENSE"
+   ]
+  },
+  {
+   "name": "radix-ui",
+   "version": "1.8.1",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/radix-ui/LICENSE"
+   ]
+  },
+  {
+   "name": "react",
+   "version": "19.3.1",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": true,
+   "license_files": [
+    "frontend/node_modules/react/LICENSE"
+   ]
+  },
+  {
+   "name": "react-dom",
+   "version": "19.3.1",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": true,
+   "license_files": [
+    "frontend/node_modules/react-dom/LICENSE"
+   ]
+  },
+  {
+   "name": "react-remove-scroll",
+   "version": "2.7.2",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/react-remove-scroll/LICENSE"
+   ]
+  },
+  {
+   "name": "react-remove-scroll-bar",
+   "version": "2.3.8",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": []
+  },
+  {
+   "name": "react-style-singleton",
+   "version": "2.2.3",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/react-style-singleton/LICENSE"
+   ]
+  },
+  {
+   "name": "react-textarea-autosize",
+   "version": "8.5.9",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/react-textarea-autosize/LICENSE"
+   ]
+  },
+  {
+   "name": "rolldown",
+   "version": "1.3.4",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/rolldown/LICENSE",
+    "frontend/node_modules/rolldown/THIRD-PARTY-LICENSE"
+   ]
+  },
+  {
+   "name": "safe-content-frame",
+   "version": "0.0.34",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/safe-content-frame/LICENSE"
+   ]
+  },
+  {
+   "name": "scheduler",
+   "version": "0.28.0",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/scheduler/LICENSE"
+   ]
+  },
+  {
+   "name": "secure-json-parse",
+   "version": "4.1.1",
+   "license": "BSD-3-Clause",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/secure-json-parse/LICENSE"
+   ]
+  },
+  {
+   "name": "source-map-js",
+   "version": "1.3.0",
+   "license": "BSD-3-Clause",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/source-map-js/LICENSE"
+   ]
+  },
+  {
+   "name": "tinyglobby",
+   "version": "0.2.17",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/tinyglobby/LICENSE"
+   ]
+  },
+  {
+   "name": "tslib",
+   "version": "2.9.1",
+   "license": "0BSD",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/tslib/LICENSE.txt"
+   ]
+  },
+  {
+   "name": "use-callback-ref",
+   "version": "1.3.3",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/use-callback-ref/LICENSE"
+   ]
+  },
+  {
+   "name": "use-composed-ref",
+   "version": "1.4.0",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": []
+  },
+  {
+   "name": "use-isomorphic-layout-effect",
+   "version": "1.2.1",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/use-isomorphic-layout-effect/LICENSE"
+   ]
+  },
+  {
+   "name": "use-latest",
+   "version": "1.3.0",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/use-latest/LICENSE"
+   ]
+  },
+  {
+   "name": "use-sidecar",
+   "version": "1.1.3",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/use-sidecar/LICENSE"
+   ]
+  },
+  {
+   "name": "vite",
+   "version": "8.4.0",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": true,
+   "license_files": [
+    "frontend/node_modules/vite/LICENSE.md"
+   ]
+  },
+  {
+   "name": "zod",
+   "version": "4.6.7",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/zod/LICENSE"
+   ]
+  },
+  {
+   "name": "zustand",
+   "version": "5.1.0",
+   "license": "MIT",
+   "basis": "package.json license 字段",
+   "direct": false,
+   "license_files": [
+    "frontend/node_modules/zustand/LICENSE"
+   ]
+  }
+ ],
+ "missing_license_files": {
+  "backend": [],
+  "frontend": [
+   "@rolldown/binding-darwin-arm64",
+   "react-remove-scroll-bar",
+   "use-composed-ref"
+  ]
+ }
+}

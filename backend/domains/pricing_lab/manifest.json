@@ -1,0 +1,391 @@
+{
+  "id": "pricing_lab",
+  "name": "渠道报价工作台（合成）",
+  "version": "0.1.0",
+  "contract": "foundation/1.0-draft",
+  "backend": "backend.py:make_domain",
+  "model": "default",
+  "assistant_instructions": "本领域是渠道报价工作台：报价（quote）有渠道、基准价、成本、折扣与状态；折扣上限规则（discount_rule）限定各渠道可给的最高折扣。专业规则：折扣为 1–50 的整数百分比；折后价 = 基准价 × (100 − 折扣) / 100（取整到分），折后毛利 = 折后价 − 成本，不得低于 0；毛利过薄（低于 200 分）时建议回退一档折扣。折扣修改必须经人工确认。报价的 status 是已保存的业务状态：draft=草稿（该报价记录已保存在业务表中，可继续编辑或提交审阅），reviewed=已审阅——仅是已审阅标记，本领域没有审批通过状态或后续流程规则，不得把 reviewed 说成审批通过；业务状态与页面上的未保存修改（草稿 discount）是不同概念，回答时不得混淆。报价汇总（summarize_quotes）中：risk 指折后价低于成本（亏损报价），low_margin 指折后毛利低于 200 分（毛利过薄，可能仍不低于成本），margins 给出各报价的折后毛利（分）可供核验；两个事实须分别表达、不得混作一个指标，也都不是审批结论。",
+  "theme": {
+    "accent": "#4d3acd",
+    "surface": "#ece9fb"
+  },
+  "pages": [
+    {
+      "id": "pricing_lab.board",
+      "label": "报价看板",
+      "route": "/board",
+      "entry": "web/Board.jsx",
+      "object_type": null,
+      "default_scene": "pricing_lab.board_summary",
+      "draft_fields": [],
+      "assistant_tools": [
+        "pricing_lab.summarize_quotes"
+      ]
+    },
+    {
+      "id": "pricing_lab.board_mixed",
+      "label": "报价协同看板",
+      "route": "/board-mixed",
+      "entry": "web/MixedBoard.jsx",
+      "object_type": "pricing_lab.quote",
+      "object_optional": true,
+      "default_scene": "pricing_lab.board_summary",
+      "draft_fields": ["discount"],
+      "assistant_tools": ["pricing_lab.summarize_quotes", "pricing_lab.read_quote", "pricing_lab.check_margin"]
+    },
+    {
+      "id": "pricing_lab.quote",
+      "label": "报价编辑",
+      "route": "/quotes",
+      "entry": "web/Quote.jsx",
+      "object_type": "pricing_lab.quote",
+      "default_scene": "pricing_lab.suggest_discount",
+      "chat_slot": "side",
+      "draft_fields": [
+        "discount"
+      ],
+      "assistant_tools": [
+        "pricing_lab.read_quote",
+        "pricing_lab.check_margin"
+      ]
+    },
+    {
+      "id": "pricing_lab.rules",
+      "label": "折扣上限规则",
+      "route": "/rules",
+      "entry": "web/Rules.jsx",
+      "object_type": null,
+      "draft_fields": []
+    },
+    {
+      "id": "pricing_lab.rules_mixed",
+      "label": "规则协同列表",
+      "route": "/rules-mixed",
+      "entry": "web/MixedRules.jsx",
+      "object_type": "pricing_lab.discount_rule",
+      "object_optional": true,
+      "default_scene": "pricing_lab.rules_overview",
+      "draft_fields": ["ceiling"],
+      "assistant_tools": ["pricing_lab.read_rule"]
+    },
+    {
+      "id": "pricing_lab.rule",
+      "label": "规则编辑",
+      "route": "/rule",
+      "entry": "web/Rule.jsx",
+      "object_type": "pricing_lab.discount_rule",
+      "default_scene": "pricing_lab.suggest_ceiling",
+      "draft_fields": [
+        "ceiling"
+      ],
+      "assistant_tools": [
+        "pricing_lab.read_rule"
+      ]
+    },
+    {
+      "id": "pricing_lab.sync_tasks",
+      "label": "调价任务",
+      "route": "/sync-tasks",
+      "entry": "web/SyncTasks.jsx",
+      "object_type": null,
+      "chat_slot": "side",
+      "draft_fields": []
+    }
+  ],
+  "scenes": [
+    {
+      "id": "pricing_lab.board_summary",
+      "name": "看板汇总",
+      "description": "无对象只读：汇总各渠道报价状态与毛利风险，不产生确认动作",
+      "pages": [
+        "pricing_lab.board", "pricing_lab.board_mixed"
+      ],
+      "requires_object": false,
+      "effect": "read",
+      "implementation": "code",
+      "operation": null,
+      "tools": [
+        "pricing_lab.summarize_quotes"
+      ],
+      "public": true
+    },
+    {
+      "id": "pricing_lab.check_quote",
+      "name": "检查当前报价",
+      "description": "只读：读取所选报价并按领域规则试算毛利",
+      "pages": [
+        "pricing_lab.quote", "pricing_lab.board_mixed"
+      ],
+      "requires_object": true,
+      "effect": "read",
+      "implementation": "code",
+      "operation": null,
+      "tools": [
+        "pricing_lab.check_margin"
+      ],
+      "public": true
+    },
+    {
+      "id": "pricing_lab.suggest_discount",
+      "name": "形成折扣建议",
+      "amend": {"field": "discount", "kind": "integer", "label": "折扣", "minimum": 1, "maximum": 50, "step": 1},
+      "description": "候选：按未保存折扣草稿调用毛利试算步骤，生成合规折扣建议",
+      "pages": [
+        "pricing_lab.quote", "pricing_lab.board_mixed"
+      ],
+      "requires_object": true,
+      "effect": "propose",
+      "implementation": "code",
+      "operation": "pricing_lab.save_discount",
+      "tools": [
+        "pricing_lab.read_quote",
+        "pricing_lab.check_margin"
+      ],
+      "public": true
+    },
+    {
+      "id": "pricing_lab.rules_overview",
+      "name": "本人规则汇总",
+      "description": "无对象只读：统计本人可见的折扣上限规则。",
+      "pages": ["pricing_lab.rules_mixed"],
+      "requires_object": false,
+      "effect": "read",
+      "implementation": "code",
+      "operation": null,
+      "tools": ["pricing_lab.summarize_rules"],
+      "public": true
+    },
+    {
+      "id": "pricing_lab.suggest_ceiling",
+      "name": "形成上限修改候选",
+      "description": "候选：基于未保存上限草稿生成折扣上限修改候选；人工确认后由领域规则校验并经受限写辅助保存",
+      "pages": [
+        "pricing_lab.rule", "pricing_lab.rules_mixed"
+      ],
+      "requires_object": true,
+      "effect": "propose",
+      "implementation": "code",
+      "operation": "pricing_lab.save_ceiling",
+      "tools": [
+        "pricing_lab.read_rule"
+      ],
+      "public": true
+    },
+    {
+      "id": "pricing_lab.nl_explain_quote",
+      "name": "解释当前报价（工作请求）",
+      "description": "只读：由工作请求选择；标准 Agent 经公共模型接口（服务端可信配置的模型资源）真实调用已声明只读步骤，解释当前报价的折扣、折后价与毛利现状；不产生确认动作",
+      "pages": [
+        "pricing_lab.quote"
+      ],
+      "effect": "read",
+      "implementation": "code",
+      "operation": null,
+      "tools": [
+        "pricing_lab.read_quote",
+        "pricing_lab.check_margin"
+      ],
+      "public": true,
+      "model": "default",
+      "ui_listed": false
+    },
+    {
+      "id": "pricing_lab.nl_trial_discount",
+      "name": "草稿折扣试算（工作请求）",
+      "description": "只读/试算：由工作请求选择；对页面尚未保存的折扣草稿做毛利试算并如实报告结果；草稿不保存，不产生确认动作",
+      "pages": [
+        "pricing_lab.quote"
+      ],
+      "effect": "read",
+      "implementation": "code",
+      "operation": null,
+      "tools": [
+        "pricing_lab.check_margin"
+      ],
+      "public": true,
+      "ui_listed": false
+    },
+    {
+      "id": "pricing_lab.nl_propose_discount",
+      "name": "形成折扣修改候选（工作请求）",
+      "description": "候选：由工作请求选择；基于未保存折扣草稿与毛利试算在领域规则下形成折扣修改候选——只形成公共冻结候选，须人工确认后由领域规则校验并保存",
+      "pages": [
+        "pricing_lab.quote"
+      ],
+      "effect": "propose",
+      "implementation": "code",
+      "operation": "pricing_lab.save_discount",
+      "tools": [
+        "pricing_lab.read_quote",
+        "pricing_lab.check_margin"
+      ],
+      "public": true,
+      "nl_params": [
+        "discount"
+      ],
+      "ui_listed": false
+    },
+    {
+      "id": "pricing_lab.propose_price_sync",
+      "name": "推送调价单（异步）",
+      "description": "基于当前正式报价生成远端推送候选；确认后提交异步任务并按编号查询回执。",
+      "pages": ["pricing_lab.quote", "pricing_lab.board_mixed"],
+      "requires_object": true,
+      "effect": "propose",
+      "implementation": "code",
+      "operation": "pricing_lab.push_price_order",
+      "tools": ["pricing_lab.read_quote"],
+      "nl_selectable": false,
+      "public": true
+    }
+  ],
+  "tools": [
+    {
+      "id": "pricing_lab.summarize_rules",
+      "name": "本人规则汇总",
+      "effect": "read",
+      "entry": "summarize_rules"
+    },
+    {
+      "id": "pricing_lab.read_quote",
+      "name": "读取报价",
+      "effect": "read",
+      "entry": "read_quote",
+      "description": "读取一条报价的正式现状（渠道、基准价、成本、折扣、折后价与毛利状态）。",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "报价编号"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": true
+      }
+    },
+    {
+      "id": "pricing_lab.check_margin",
+      "name": "毛利试算",
+      "effect": "compute",
+      "entry": "check_margin",
+      "description": "对一条报价按给定折扣试算折后价与毛利（只读/计算，不写入）；折后价低于成本时明确失败。",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "报价编号"
+          },
+          "discount": {
+            "type": "integer",
+            "description": "试算折扣（百分比，缺省用当前正式折扣）"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": true
+      }
+    },
+    {
+      "id": "pricing_lab.summarize_quotes",
+      "name": "报价汇总",
+      "effect": "read",
+      "entry": "summarize_quotes",
+      "description": "汇总全部报价的数量、状态分布、低于成本报价（risk）、毛利过薄报价（low_margin，折后毛利低于 200 分）与各报价折后毛利（margins）（只读）。",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      }
+    },
+    {
+      "id": "pricing_lab.read_rule",
+      "name": "读取折扣上限规则",
+      "effect": "read",
+      "entry": "read_rule",
+      "description": "读取本人一条折扣上限规则（渠道与上限百分比）。",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "规则编号"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": true
+      }
+    }
+  ],
+  "operations": [
+    {
+      "id": "pricing_lab.save_discount",
+      "effect": "local_write",
+      "page_policy": "confirm",
+      "model_visible": false
+    },
+    {
+      "id": "pricing_lab.mark_reviewed",
+      "effect": "local_write",
+      "page_policy": "direct",
+      "model_visible": false
+    },
+    {
+      "id": "pricing_lab.save_ceiling",
+      "effect": "local_write",
+      "page_policy": "confirm",
+      "model_visible": false
+    },
+    {
+      "id": "pricing_lab.create_rule",
+      "effect": "local_write",
+      "page_policy": "direct",
+      "model_visible": false
+    },
+    {
+      "id": "pricing_lab.adjust_ceiling",
+      "effect": "local_write",
+      "page_policy": "direct",
+      "model_visible": false
+    },
+    {
+      "id": "pricing_lab.delete_rule",
+      "effect": "local_write",
+      "page_policy": "direct",
+      "model_visible": false
+    },
+    {
+      "id": "pricing_lab.push_price_order",
+      "effect": "remote_write",
+      "page_policy": "confirm",
+      "model_visible": false,
+      "service": "pricing_lab.dealer_sync"
+    }
+  ],
+  "resources": [
+    "pricing_lab.quotes"
+  ],
+  "external_services": [
+    {"id": "pricing_lab.dealer_sync", "binding": "dealer_sync", "mode": "async",
+     "effect": "formal_change", "timeout_ms": 5000, "lookup_by_request": true}
+  ],
+  "agents": [
+    {
+      "id": "pricing_lab.quote_analyst",
+      "name": "报价分析角色",
+      "instructions": "先调用 pricing_lab.read_quote（需要报价 id）读取当前报价的正式现状，再按需要用 pricing_lab.check_margin 试算其折后价与毛利；如实解释报价现状与毛利风险，不编造；不把未保存草稿当作正式事实，不做确认或写入",
+      "tools": [
+        "pricing_lab.read_quote",
+        "pricing_lab.check_margin"
+      ],
+      "model": "default"
+    }
+  ]
+}
