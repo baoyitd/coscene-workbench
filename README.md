@@ -12,6 +12,10 @@
 
 [English](README.en.md) · [业务方场景故事](docs/scenario-story.md) · [可验证承诺与测试对照](docs/verifiable-claims.md) · [发布溯源清单](RELEASE-PROVENANCE.md)
 
+> **我是业务用户 / 决策者** → [场景故事与采纳说明](docs/scenario-story.md) · [一天的工作：端到端演示](docs/demo-day-in-life.md)
+>
+> **我是开发者 / 二次开发** → [快速开始](#快速开始) · [领域接入指南](docs/domain-onboarding.md) · [可验证承诺 ↔ 测试](docs/verifiable-claims.md)
+
 ---
 
 ## 这是什么
@@ -26,7 +30,9 @@
 
 两个合成示例场景开箱可跑：**资料复核**（`review_lab`）与**渠道报价**（`pricing_lab`），含种子数据、演示脚本与浏览器验证夹具，完整演示「AI 候选 → 人工确认 → 领域规则校验 → 正式落账 → 页面回读 → 外部异步任务 → 回执核验」闭环。默认配置全部指向本机模型协议替身、本机外部服务替身与本机 PostgreSQL，**不需要任何真实模型密钥即可完整体验**。
 
-![核心闭环](docs/artifacts/confirm-loop.svg)
+![确认闭环示意动画（合成场景，非真实运行录屏）](docs/artifacts/confirm-loop.gif)
+
+*机制示意动画（合成场景，非真实运行录屏）；[静态版闭环图](docs/artifacts/confirm-loop.svg)。*
 
 ---
 
@@ -56,37 +62,21 @@
 
 ## 快速开始
 
-环境要求：Python `>=3.13,<3.15`（uv 锁定安装）、Node `^20.19 || >=22.12`（npm 锁定安装）、PostgreSQL 16（本机或 Docker）。
+环境要求：Docker、Python `>=3.13,<3.15`（uv 锁定安装）、Node `^20.19 || >=22.12`（npm 锁定安装）。**不需要任何真实模型密钥**——默认装配使用本机确定性模型协议替身与本机外部服务替身。
 
-先启动 PostgreSQL 16（例如 `docker run -d --name cf-pg -e POSTGRES_PASSWORD=cf_product_local -p 55432:5432 postgres:16-alpine`），然后按 [安装与维护](docs/install-maintenance.md) 第 3 节执行：
+两条命令即可跑通两个场景实例：
 
 ```bash
-export CF_DB_ADMIN_URL="postgresql://cf_product:cf_product_local@127.0.0.1:55432/postgres"
-
-cd backend && uv sync --frozen
-cd ../frontend && npm ci
-cd ..
-cp config/dev.env.example config/dev.env
-# 按 install-maintenance.md §3 修改 CF_DB_ADMIN_URL / CF_DB_URL_* / CF_FRONTEND_DIR_*
-
-backend/.venv/bin/python tools/db.py --instance review-lab create
-backend/.venv/bin/python tools/db.py --instance pricing-lab create
-backend/.venv/bin/python tools/db.py --instance review-lab migrate
-backend/.venv/bin/python tools/db.py --instance pricing-lab migrate
-backend/.venv/bin/python tools/accounts.py --instance review-lab sync-dev
-backend/.venv/bin/python tools/accounts.py --instance pricing-lab sync-dev
-tools/build-frontend.sh
-
-set -a; source config/dev.env; set +a
-cd backend
-.venv/bin/python -m standin --port 15210 > /tmp/cf-standin.log 2>&1 &
-.venv/bin/python -m modelstandin --port 15211 > /tmp/cf-modelstandin.log 2>&1 &
-.venv/bin/python -m foundation.server --instance review-lab --port 16011 > /tmp/cf-review-lab.log 2>&1 &
-.venv/bin/python -m foundation.server --instance pricing-lab --port 16012 > /tmp/cf-pricing-lab.log 2>&1 &
-cd ..
-curl -fsS http://127.0.0.1:16011/api/health
-curl -fsS http://127.0.0.1:16012/api/health
+tools/bootstrap.sh   # 创建隔离 PostgreSQL 16 容器 + 锁定安装 Python/Node 依赖（失败即中止）
+tools/dev-up.sh      # 建库 → 迁移 → 构建前端 → 启动两个场景实例与两个本机替身
 ```
+
+启动后访问：
+
+- **资料复核**（`review_lab`）：http://127.0.0.1:15201
+- **渠道报价**（`pricing_lab`）：http://127.0.0.1:15202
+
+`tools/bootstrap.sh` 默认在 `127.0.0.1:55441` 创建带管理标签的本机隔离容器，并自动生成 `config/dev.env`（本机合成默认值）；需要自定义端口或指向已有隔离服务时见 [安装与维护](docs/install-maintenance.md) §3。停止用 `tools/dev-down.sh`（加 `--drop-databases` 可同时删库）。
 
 随后：
 
@@ -113,6 +103,8 @@ curl -fsS http://127.0.0.1:16012/api/health
 | [依赖与许可清单](docs/dependencies-licenses.md) | 依赖版本 / 来源 / 许可与义务标注（[机器可读版](docs/licenses-inventory.json)） |
 | [文档索引](docs/README.md) | 全部文档入口 |
 | [发布溯源清单](RELEASE-PROVENANCE.md) | 本仓库与封板冻结归档的逐项差异 |
+
+> 语言范围：中英 README 与核心入口同步；`docs/` 下的详细文档目前以中文为主，英文文档翻译欢迎贡献。
 
 ---
 

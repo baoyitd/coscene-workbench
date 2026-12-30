@@ -12,6 +12,10 @@
 
 [中文](README.md) · [Business scenario story](docs/scenario-story.md) · [Verifiable claims ↔ tests](docs/verifiable-claims.md) · [Release provenance](RELEASE-PROVENANCE.md)
 
+> **I'm a business user / decision maker** → [Business scenario story](docs/scenario-story.md) · [A day in life: end-to-end demo](docs/demo-day-in-life.md)
+>
+> **I'm a developer / extension author** → [Quick start](#quick-start) · [Domain onboarding guide](docs/domain-onboarding.md) · [Verifiable claims ↔ tests](docs/verifiable-claims.md)
+
 ---
 
 ## What it is
@@ -26,7 +30,9 @@ It is not a generic Agent/Chat framework or a low-code builder. Domain teams wri
 
 Two synthetic example scenarios run out of the box: **document review** (`review_lab`) and **channel pricing** (`pricing_lab`), with seed data, a demo script and browser fixtures covering the full loop: *AI candidate → human confirmation → domain rule validation → formal commit → page readback → external async task → receipt verification*. All defaults point to local stand-ins and local PostgreSQL — **no real model API key is required**.
 
-![Core loop](docs/artifacts/confirm-loop.svg)
+![Confirmation loop animation (synthetic mechanism illustration, not a live screen recording)](docs/artifacts/confirm-loop.gif)
+
+*Mechanism illustration using synthetic data, not a live screen recording; [static diagram](docs/artifacts/confirm-loop.svg).*
 
 ---
 
@@ -56,37 +62,21 @@ See the [business scenario story](docs/scenario-story.md).
 
 ## Quick start
 
-Requirements: Python `>=3.13,<3.15` (locked via `uv`), Node `^20.19 || >=22.12` (locked via `npm`), PostgreSQL 16 (local or Docker).
+Requirements: Docker, Python `>=3.13,<3.15` (locked via `uv`), Node `^20.19 || >=22.12` (locked via `npm`). **No real model API key is required** — the default assembly uses local deterministic stand-ins for both the model protocol and external services.
 
-Start PostgreSQL 16 (e.g. `docker run -d --name cf-pg -e POSTGRES_PASSWORD=cf_product_local -p 55432:5432 postgres:16-alpine`), then follow §3 of [Installation & Maintenance](docs/install-maintenance.md):
+Two commands bring up both scenario instances:
 
 ```bash
-export CF_DB_ADMIN_URL="postgresql://cf_product:cf_product_local@127.0.0.1:55432/postgres"
-
-cd backend && uv sync --frozen
-cd ../frontend && npm ci
-cd ..
-cp config/dev.env.example config/dev.env
-# edit CF_DB_ADMIN_URL / CF_DB_URL_* / CF_FRONTEND_DIR_* per install-maintenance.md §3
-
-backend/.venv/bin/python tools/db.py --instance review-lab create
-backend/.venv/bin/python tools/db.py --instance pricing-lab create
-backend/.venv/bin/python tools/db.py --instance review-lab migrate
-backend/.venv/bin/python tools/db.py --instance pricing-lab migrate
-backend/.venv/bin/python tools/accounts.py --instance review-lab sync-dev
-backend/.venv/bin/python tools/accounts.py --instance pricing-lab sync-dev
-tools/build-frontend.sh
-
-set -a; source config/dev.env; set +a
-cd backend
-.venv/bin/python -m standin --port 15210 > /tmp/cf-standin.log 2>&1 &
-.venv/bin/python -m modelstandin --port 15211 > /tmp/cf-modelstandin.log 2>&1 &
-.venv/bin/python -m foundation.server --instance review-lab --port 16011 > /tmp/cf-review-lab.log 2>&1 &
-.venv/bin/python -m foundation.server --instance pricing-lab --port 16012 > /tmp/cf-pricing-lab.log 2>&1 &
-cd ..
-curl -fsS http://127.0.0.1:16011/api/health
-curl -fsS http://127.0.0.1:16012/api/health
+tools/bootstrap.sh   # Creates an isolated PostgreSQL 16 container + locked Python/Node install (aborts on failure)
+tools/dev-up.sh      # Creates DBs → migrates → builds frontend → starts two instances and two local stand-ins
 ```
+
+Then open:
+
+- **Document review** (`review_lab`): http://127.0.0.1:15201
+- **Channel pricing** (`pricing_lab`): http://127.0.0.1:15202
+
+`tools/bootstrap.sh` creates a labeled local container on `127.0.0.1:55441` by default and generates `config/dev.env` with local synthetic defaults. To customize the port or point to an existing isolated service, see §3 of [Installation & Maintenance](docs/install-maintenance.md). Stop with `tools/dev-down.sh` (add `--drop-databases` to also drop the databases).
 
 Next: run the [end-to-end demo script](docs/demo-day-in-life.md), the backend test suite per [Runbook](docs/runbook.md), or build your own domain package with the [Domain Onboarding Guide](docs/domain-onboarding.md).
 
@@ -109,6 +99,8 @@ Next: run the [end-to-end demo script](docs/demo-day-in-life.md), the backend te
 | [Dependency licenses](docs/dependencies-licenses.md) | Versions, sources, licenses and obligations ([machine-readable](docs/licenses-inventory.json)) |
 | [Docs index](docs/README.md) | All documents |
 | [Release provenance](RELEASE-PROVENANCE.md) | Differences from the sealed frozen archive |
+
+> Language scope: Chinese and English READMEs and core entry points are synchronized; detailed docs under `docs/` are currently Chinese-first. English documentation translations are welcome.
 
 ---
 

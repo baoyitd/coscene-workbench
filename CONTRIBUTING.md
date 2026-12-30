@@ -18,9 +18,13 @@ Thanks for your interest in 同景台 / CoScene Workbench. This project is a fou
 
 ## Good first contributions
 
+Issues marked `good first issue` are scoped for new contributors. Good starting points:
+
 - Add a new synthetic domain package following [docs/domain-onboarding.md](docs/domain-onboarding.md).
-- Improve documentation, examples, or browser fixtures.
+- Improve documentation, examples, or browser fixtures. Help translating key `docs/` pages into English is especially welcome (`docs/` is currently Chinese-first while both READMEs are bilingual).
 - Report (or fix, with tests) edge cases in idempotency, stale candidates, or restart recovery.
+
+To claim one, comment on the issue and describe the verification you plan to run.
 
 ## Pull requests
 
