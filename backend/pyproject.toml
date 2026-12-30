@@ -9,7 +9,7 @@ dependencies = [
   "sqlalchemy[asyncio]==2.0.58",
   "psycopg[binary,pool]==3.3.9",
   "httpx==0.29.0",
-  "uvicorn==0.55.0",
+  "uvicorn==0.58.0",
   "pydantic>=2.9,<3",
   "alembic==1.16.5",
   # CF-WO-004：标准 Agent 配套（LangChain Agent + LangGraph；模型接口注入本机替身；MIT）
