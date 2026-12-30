@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Domain AI workbench foundation - product backend (synthetic first vertical slice, not a released SDK)"
 requires-python = ">=3.13,<3.15"
 dependencies = [
-  "fastapi==0.165.0",
+  "fastapi==0.168.5",
   "fastapi-users[sqlalchemy]==15.0.5",
   "sqlalchemy[asyncio]==2.0.58",
   "psycopg[binary,pool]==3.3.9",
