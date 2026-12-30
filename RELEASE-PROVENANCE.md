@@ -17,8 +17,9 @@
 
 | 文件 | 变更 |
 |---|---|
-| `README.md` | 替换内部工程口径 README 为公开双语入口中的中文主版（双受众叙事、产品描述、机制、快速开始、验证状态、边界）；补充仓库徽章、双入口分流、参与反馈入口、语言范围说明，快速开始改为现成 `tools/bootstrap.sh` + `tools/dev-up.sh` 两命令，展示确认闭环示意动画 |
-| `README.en.md` | 英文 README；与中文版同步上述入口、启动与动画优化 |
+| `README.md` | 替换内部工程口径 README 为公开双语入口中的中文主版（双受众叙事、产品描述、机制、快速开始、验证状态、边界）；补充仓库徽章、双入口分流、参与反馈入口、语言范围说明，快速开始改为现成 `tools/bootstrap.sh` + `tools/dev-up.sh` 两命令，展示确认闭环示意动画与合成场景真实界面截图 |
+| `README.en.md` | 英文 README；与中文版同步上述入口、启动、动画与界面截图 |
+| `docs/scenario-story.md` | 业务方场景故事中插入资料详情页与待确认候选卡真实截图 |
 | `CONTRIBUTING.md` | 增补 `good first issue` 领取方式与文档翻译入口（中英 README 同步、docs 中文为主） |
 | `.github/workflows/ci.yml` | 增加最小权限声明、并发取消过时运行与任务超时；CI 范围不变 |
 | `docs/README.md` | 重写为按读者入口组织的公开文档索引 |
@@ -47,6 +48,7 @@
 | `docs/verifiable-claims.md` | 「可验证承诺 ↔ 测试」对照表 |
 | `docs/artifacts/confirm-loop.svg` | README 静态闭环示意图 |
 | `docs/artifacts/confirm-loop.gif` | 15 秒 6 步确认闭环机制示意动画（合成场景，明确标注非真实运行录屏；不含任何企业或个人标识） |
+| `docs/artifacts/screenshot-*.png`（4 张） | 本机默认合成环境真实运行截图：资料列表、资料详情、报价看板、AI 候选与人工确认门；仅含合成数据与合成账号，不含任何真实企业或个人信息 |
 | `.gitleaksignore` | 忽略 6 处已知合成测试 fixture（`Synthetic-*` 本机合成账号与 `sk-abcdef0123456789` 脱敏测试占位值），非真实凭据 |
 | `.gitattributes` | 统一 LF 行尾、标注二进制文件，并将闭环示意图标为文档资源 |
 | `.github/ISSUE_TEMPLATE/config.yml` | 关闭空白 Issue，引导至 Discussions 与私密安全通告 |
@@ -68,7 +70,7 @@
 
 ## 4. 完整性与复扫记录
 
-- 全部 217 个封板源码文件已就位（含从脱敏 Release 资产原样补回的 `backend/tests/test_remediation_r1.py`，与封板原件逐字节一致），另有 17 个新增发布工程文件，共 234 个文件。
+- 全部 217 个封板源码文件已就位（含从脱敏 Release 资产原样补回的 `backend/tests/test_remediation_r1.py`，与封板原件逐字节一致），另有 21 个新增发布工程文件，共 238 个文件。
 - `gitleaks detect --source . --no-git`（v8.30.1）：原始命中 6 处，全部为合成测试 fixture，已在 `.gitleaksignore` 逐条登记；复核结果 **0 leaks**。
 - 独立正则扫描（排除安装依赖目录）：本机用户主目录路径与 `api_key` 长字面量 **0 命中**。
 - `npm ci`：181 packages，0 vulnerabilities；`tools/test-frontend.sh` 通过（两个实例 bundle 均生成）。

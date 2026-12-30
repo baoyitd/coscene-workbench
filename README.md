@@ -34,6 +34,18 @@
 
 *机制示意动画（合成场景，非真实运行录屏）；[静态版闭环图](docs/artifacts/confirm-loop.svg)。*
 
+### 界面一览（默认合成场景真实截图）
+
+| 资料复核 · 资料列表 + 共享 Chat | 渠道报价 · 报价看板 + 共享 Chat |
+|---|---|
+| ![资料复核列表页](docs/artifacts/screenshot-review-list.png) | ![渠道报价看板页](docs/artifacts/screenshot-pricing-board.png) |
+
+**AI 候选与人工确认门**（右侧待确认候选卡：差异预览 / 影响说明 / 依据 / 确认保存 · 修改建议 · 不采用；左侧正式值仍为 10%，页面草稿 18% 未写入正式数据）：
+
+![AI 候选与人工确认门](docs/artifacts/screenshot-confirm-candidate.png)
+
+*以上均为本机默认合成环境的真实运行截图，仅含合成数据，不含任何真实企业或个人信息。*
+
 ---
 
 ## 为什么值得关注

@@ -34,6 +34,18 @@ Two synthetic example scenarios run out of the box: **document review** (`review
 
 *Mechanism illustration using synthetic data, not a live screen recording; [static diagram](docs/artifacts/confirm-loop.svg).*
 
+### UI at a glance (real screenshots of the default synthetic scenarios)
+
+| Document review · List + shared Chat | Channel pricing · Board + shared Chat |
+|---|---|
+| ![Document review list](docs/artifacts/screenshot-review-list.png) | ![Channel pricing board](docs/artifacts/screenshot-pricing-board.png) |
+
+**AI candidate and human confirmation gate** (right-hand pending card: diff preview / impact / evidence / Confirm · Revise · Reject; the formal value on the left is still 10% while the page draft of 18% has not been written to formal data):
+
+![AI candidate and confirmation gate](docs/artifacts/screenshot-confirm-candidate.png)
+
+*All screenshots are real captures from the local default synthetic environment; they contain synthetic data only, with no real company or personal information.*
+
 ---
 
 ## Why it matters
