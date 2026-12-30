@@ -13,7 +13,7 @@ dependencies = [
   "pydantic>=2.9,<3",
   "alembic==1.16.5",
   # CF-WO-004：标准 Agent 配套（LangChain Agent + LangGraph；模型接口注入本机替身；MIT）
-  "langchain==1.6.0",
+  "langchain==1.7.1",
   "langchain-core==1.9.4",
   "langgraph==1.3.3",
   # CF-WO-006：公共模型协议适配（LangChain 官方 ChatOpenAI，OpenAI chat completions 协议；
