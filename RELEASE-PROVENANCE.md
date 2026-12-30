@@ -71,4 +71,5 @@
 - 独立正则扫描（排除安装依赖目录）：本机用户主目录路径与 `api_key` 长字面量 **0 命中**。
 - `npm ci`：181 packages，0 vulnerabilities；`tools/test-frontend.sh` 通过（两个实例 bundle 均生成）。
 - 后端测试（PG16 + `uv sync --frozen --no-editable` + `tools/test-backend.sh`）：**492 passed, 2 failed**；2 项失败为本机沙箱策略阻止子进程读取 `tools/bootstrap.sh` 所致，非产品逻辑缺陷。
-- 单次初始提交 `d5820b1`，tag `v1.0.0`；`.gitignore` 已覆盖 `backend/build/`。
+- 单次初始提交 `2113380`（tag `v1.0.0` 指向该提交；无私有历史导出）；`.gitignore` 已覆盖 `backend/build/`。
+- 后续仅文档修订（如本行提交号校正）会新增提交，产品代码与封板源码的差异仍为零；以 Git 历史与 `v1.0.0` tag 为最终准据。
